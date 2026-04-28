@@ -1,0 +1,43 @@
+{% extends "_layout.html" %}
+{% set active = 'metrics' %}
+{% block title %}المقاييس{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div>
+    <h2>المقاييس والتحليلات</h2>
+    <p>مؤشرات الأداء، النشاط الزمني، وتوزيع التهديدات.</p>
+  </div>
+</section>
+
+<section class="kpi-grid" id="metricsKpis">
+  <div class="kpi info"><div class="kpi-icon">📊</div><div class="kpi-label">إجمالي</div><div class="kpi-value" id="mTotal">0</div></div>
+  <div class="kpi danger"><div class="kpi-icon">🚨</div><div class="kpi-label">تصيّد</div><div class="kpi-value" id="mPhish">0</div></div>
+  <div class="kpi warn"><div class="kpi-icon">⚠️</div><div class="kpi-label">مشبوه</div><div class="kpi-value" id="mSusp">0</div></div>
+  <div class="kpi safe"><div class="kpi-icon">✅</div><div class="kpi-label">آمن</div><div class="kpi-value" id="mSafe">0</div></div>
+</section>
+
+<section class="split" style="margin-top:1.4rem">
+  <div class="card card-pad">
+    <div class="section-title">النشاط الأسبوعي</div>
+    <div class="section-desc">عدد التحليلات يوميًا (آخر 14 يومًا)</div>
+    <div style="position:relative;height:320px"><canvas id="lineChart"></canvas></div>
+  </div>
+  <div class="card card-pad">
+    <div class="section-title">توزيع التصنيفات</div>
+    <div class="section-desc">نسبة كل تصنيف من الإجمالي</div>
+    <div style="position:relative;height:320px"><canvas id="pieChart"></canvas></div>
+  </div>
+</section>
+
+<section class="card card-pad" style="margin-top:1.4rem">
+  <div class="section-title">حالة التنبيهات</div>
+  <div class="section-desc">توزيع التنبيهات حسب الحالة الحالية</div>
+  <div id="alertStatus" class="kpi-grid" style="margin-top:1rem"></div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/static/js/metrics.js"></script>
+{% endblock %}

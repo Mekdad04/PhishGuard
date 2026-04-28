@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}PhishGuard{% endblock %} | PhishGuard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>">
+  <link href="/static/css/app.css" rel="stylesheet">
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">🛡</div>
+        <div>
+          <div>PhishGuard</div>
+          <div class="brand-tag">THREAT INTEL v3</div>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Workspace</div>
+        <a class="nav-link {% if active == 'home' %}active{% endif %}" href="/">
+          <span class="nav-icon">⚡</span><span>محلّل ذكي</span>
+        </a>
+        <a class="nav-link {% if active == 'dashboard' %}active{% endif %}" href="/dashboard">
+          <span class="nav-icon">📊</span><span>لوحة التحكم</span>
+        </a>
+        <a class="nav-link {% if active == 'history' %}active{% endif %}" href="/history">
+          <span class="nav-icon">🗂️</span><span>السجل</span>
+        </a>
+        <a class="nav-link {% if active == 'metrics' %}active{% endif %}" href="/metrics">
+          <span class="nav-icon">📈</span><span>المقاييس</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-title">Account</div>
+        {% if user %}
+          <a class="nav-link" href="#" id="logoutLink"><span class="nav-icon">⏻</span><span>تسجيل الخروج</span></a>
+        {% else %}
+          <a class="nav-link" href="/login"><span class="nav-icon">🔐</span><span>تسجيل الدخول</span></a>
+          <a class="nav-link" href="/register"><span class="nav-icon">➕</span><span>حساب جديد</span></a>
+        {% endif %}
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="ml-state"><span class="dot on" id="mlDot"></span><span id="mlState">AI Engine</span></div>
+        <div class="muted" style="margin-top:.4rem;font-size:.74rem">PhishGuard v3.0</div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <div class="crumbs">{% block crumbs %}PhishGuard / {{ self.title() }}{% endblock %}</div>
+          <h1>{% block heading %}{{ self.title() }}{% endblock %}</h1>
+        </div>
+        <div class="topbar-actions">
+          {% if user %}
+            <span class="user-chip">
+              <span>👤</span>
+              <span>{{ user.email }}</span>
+              <span class="role-tag">{{ user.role }}</span>
+            </span>
+          {% else %}
+            <a class="btn btn-outline" href="/login">تسجيل الدخول</a>
+          {% endif %}
+        </div>
+      </header>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/js/common.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

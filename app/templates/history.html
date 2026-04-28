@@ -1,0 +1,72 @@
+{% extends "_layout.html" %}
+{% set active = 'history' %}
+{% block title %}السجل{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div>
+    <h2>سجل التحليلات</h2>
+    <p>كل عمليات الفحص السابقة مع التفاصيل، البحث، والتصدير.</p>
+  </div>
+  <button class="btn btn-outline" id="exportCsvBtn">📥 تصدير CSV</button>
+</section>
+
+<section class="filters">
+  <div>
+    <label class="field-label">بحث</label>
+    <input type="text" class="field" id="searchInput" placeholder="ابحث..." />
+  </div>
+  <div>
+    <label class="field-label">النوع</label>
+    <select class="field" id="typeFilter">
+      <option value="">الكل</option>
+      <option value="email">📧 بريد</option>
+      <option value="url">🔗 رابط</option>
+      <option value="combined">📦 مجمّع</option>
+    </select>
+  </div>
+  <div>
+    <label class="field-label">النتيجة</label>
+    <select class="field" id="resultFilter">
+      <option value="">الكل</option>
+      <option value="Safe">آمن</option>
+      <option value="Suspicious">مشبوه</option>
+      <option value="Phishing">تصيّد</option>
+    </select>
+  </div>
+  <div>
+    <label class="field-label">عدد السجلات</label>
+    <select class="field" id="limitFilter">
+      <option value="100">100</option>
+      <option value="200" selected>200</option>
+      <option value="500">500</option>
+    </select>
+  </div>
+</section>
+
+<section class="card card-pad">
+  <div class="table-wrap">
+    <table class="tbl" id="historyTable">
+      <thead>
+        <tr>
+          <th style="width:50px">#</th>
+          <th>النوع</th>
+          <th>النتيجة</th>
+          <th>الثقة</th>
+          <th>المخاطر</th>
+          <th>المعاينة</th>
+          <th>الاستجابة</th>
+          <th>التاريخ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="8" class="muted">تحميل...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/history.js"></script>
+{% endblock %}

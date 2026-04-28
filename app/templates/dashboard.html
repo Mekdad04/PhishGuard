@@ -1,0 +1,102 @@
+{% extends "_layout.html" %}
+{% set active = 'dashboard' %}
+{% block title %}لوحة التحكم{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div>
+    <h2>لوحة التحكم</h2>
+    <p>نظرة شاملة على الأداء، التهديدات، والتنبيهات النشطة.</p>
+  </div>
+  <a class="btn btn-primary" href="/">⚡ محلل جديد</a>
+</section>
+
+<section class="kpi-grid">
+  <div class="kpi info">
+    <div class="kpi-icon">📊</div>
+    <div class="kpi-label">إجمالي الفحوصات</div>
+    <div class="kpi-value" id="kpiTotal">{{ stats.total }}</div>
+  </div>
+  <div class="kpi danger">
+    <div class="kpi-icon">🚨</div>
+    <div class="kpi-label">تصيّد</div>
+    <div class="kpi-value" id="kpiPhishing">{{ stats.phishing }}</div>
+  </div>
+  <div class="kpi warn">
+    <div class="kpi-icon">⚠️</div>
+    <div class="kpi-label">مشبوه</div>
+    <div class="kpi-value" id="kpiSuspicious">{{ stats.suspicious }}</div>
+  </div>
+  <div class="kpi safe">
+    <div class="kpi-icon">✅</div>
+    <div class="kpi-label">آمن</div>
+    <div class="kpi-value" id="kpiSafe">{{ stats.safe }}</div>
+  </div>
+  <div class="kpi info">
+    <div class="kpi-icon">🎯</div>
+    <div class="kpi-label">متوسط الثقة</div>
+    <div class="kpi-value" id="kpiConf">{{ (stats.avg_confidence * 100) | round(1) }}%</div>
+  </div>
+  <div class="kpi info">
+    <div class="kpi-icon">⚡</div>
+    <div class="kpi-label">متوسط الاستجابة</div>
+    <div class="kpi-value" id="kpiResp">{{ (stats.avg_response_time * 1000) | round(1) }} ms</div>
+  </div>
+  <div class="kpi danger">
+    <div class="kpi-icon">📉</div>
+    <div class="kpi-label">إيجابي خاطئ تقديري</div>
+    <div class="kpi-value" id="kpiFp">{{ (stats.false_positive_estimate * 100) | round(1) }}%</div>
+  </div>
+  <div class="kpi info">
+    <div class="kpi-icon">🧠</div>
+    <div class="kpi-label">إصدار النموذج</div>
+    <div class="kpi-value" id="kpiVer" style="font-size:1.2rem">{{ stats.model_version }}</div>
+  </div>
+</section>
+
+<section class="split" style="margin-top:1.4rem">
+  <div class="card card-pad">
+    <div class="section-title">توزيع النتائج</div>
+    <div class="section-desc">شريحة من إجمالي الفحوصات</div>
+    <div style="position:relative;height:300px"><canvas id="distChart"></canvas></div>
+  </div>
+
+  <div class="card card-pad">
+    <div class="flex-between">
+      <div>
+        <div class="section-title">التنبيهات الحديثة</div>
+        <div class="section-desc">تنبيهات عالية المخاطر تستحق المراجعة</div>
+      </div>
+      <span class="badge" id="alertsCount">- جديد</span>
+    </div>
+    <div class="alert-feed" id="alertsFeed">
+      <div class="muted">جارٍ التحميل...</div>
+    </div>
+  </div>
+</section>
+
+<section class="card card-pad" style="margin-top:1.4rem">
+  <div class="flex-between" style="margin-bottom:.6rem">
+    <div>
+      <div class="section-title">آخر التحليلات</div>
+      <div class="section-desc">آخر 50 سجلًا للفحص</div>
+    </div>
+    <a class="btn btn-outline" href="/history">عرض السجل الكامل</a>
+  </div>
+  <div class="table-wrap">
+    <table class="tbl" id="recentTable">
+      <thead>
+        <tr>
+          <th>#</th><th>النوع</th><th>النتيجة</th><th>الثقة</th><th>المخاطر</th><th>زمن</th><th>التاريخ</th>
+        </tr>
+      </thead>
+      <tbody><tr><td colspan="7" class="muted">تحميل...</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

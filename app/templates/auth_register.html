@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>حساب جديد | PhishGuard</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>">
+  <link href="/static/css/app.css" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="card card-glow auth-card">
+      <div style="display:flex;align-items:center;gap:.6rem;margin-bottom:1rem">
+        <div class="brand-logo">🛡</div>
+        <div>
+          <h1>إنشاء حساب</h1>
+          <p style="margin:0">انضم إلى منصة PhishGuard للكشف الذكي</p>
+        </div>
+      </div>
+
+      <form id="registerForm">
+        <div class="field-row">
+          <label class="field-label" for="email">البريد الإلكتروني</label>
+          <input id="email" type="email" class="field" required autocomplete="email" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="password">كلمة المرور (8 أحرف على الأقل)</label>
+          <input id="password" type="password" class="field" required minlength="8" autocomplete="new-password" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="registerBtn">
+          <span id="registerLabel">إنشاء الحساب</span>
+        </button>
+      </form>
+
+      <p style="text-align:center;margin-top:1rem;font-size:.85rem">
+        لديك حساب؟ <a href="/login">تسجيل الدخول</a>
+      </p>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>

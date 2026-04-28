@@ -1,0 +1,88 @@
+{% extends "_layout.html" %}
+{% set active = 'home' %}
+{% block title %}محلّل ذكي{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div>
+    <h2>محلّل تصيّد ذكي</h2>
+    <p>الصق نص بريد إلكتروني أو رابط مشبوه وسيقوم محرك الذكاء الاصطناعي بتحليله فورًا.</p>
+  </div>
+  <div class="badge" id="engineBadge">⚡ <span id="engineLabel">AI Engine</span></div>
+</section>
+
+<section class="split">
+  <!-- Scanner -->
+  <div class="scanner card-glow scanning-host" id="scanCard">
+    <div class="scan-line"></div>
+    <h3>لوحة الفحص</h3>
+    <p class="hint">يدعم المحلّل العربية والإنجليزية، ويعمل في أقل من ثانية واحدة.</p>
+
+    <div style="margin-top:1rem">
+      <label class="field-label" for="emailText">نص البريد الإلكتروني</label>
+      <textarea id="emailText" class="field" rows="6" placeholder="ألصق هنا الرسالة المشبوهة..."></textarea>
+    </div>
+
+    <div style="margin-top:1rem">
+      <label class="field-label" for="urlText">رابط (URL)</label>
+      <input id="urlText" class="field" type="text" placeholder="https://example.com/login" />
+    </div>
+
+    <div class="btn-row" style="margin-top:1rem">
+      <button class="btn btn-primary" id="analyzeBtn" style="flex:1">
+        <span class="btn-label" id="analyzeLabel">⚡ تحليل الآن</span>
+      </button>
+      <button class="btn btn-outline" id="clearBtn">مسح</button>
+      <button class="btn btn-outline" id="demoBtn">مثال</button>
+    </div>
+    <p class="muted" style="text-align:center;margin-top:.6rem;font-size:.75rem">Ctrl + Enter للتحليل السريع</p>
+  </div>
+
+  <!-- Result -->
+  <div class="card card-glow result-card" id="resultCard">
+    <div class="result-head">
+      <div class="section-title">نتيجة التحليل</div>
+      <span class="badge badge-idle" id="resultBadge">جاهز للتحليل</span>
+    </div>
+
+    <div class="result-row">
+      <div class="ring" id="riskRing">
+        <span class="ring-value" id="riskValue">0</span>
+        <span class="ring-label">RISK</span>
+      </div>
+      <div>
+        <div class="flex-between" style="margin-bottom:.4rem">
+          <span class="muted" style="font-size:.78rem">مستوى الثقة</span>
+          <span class="mono" id="confValue">0%</span>
+        </div>
+        <div class="bar-track"><div id="confBar" class="bar-fill"></div></div>
+
+        <div class="flex-between" style="margin-top:.9rem">
+          <span class="muted" style="font-size:.78rem">زمن الاستجابة</span>
+          <span class="mono" id="timeValue">- ms</span>
+        </div>
+        <div class="flex-between" style="margin-top:.4rem">
+          <span class="muted" style="font-size:.78rem">إصدار النموذج</span>
+          <span class="mono" id="versionValue">-</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-top:.5rem">المؤشرات</div>
+    <ul class="reasons-list" id="reasonsList">
+      <li class="muted">سيتم عرض الأسباب التفصيلية بعد التحليل.</li>
+    </ul>
+
+    <div class="summary-box" id="summaryBox">ادخل البيانات ثم اضغط "تحليل الآن"</div>
+
+    <div class="btn-row" style="margin-top:1rem">
+      <button class="btn btn-outline" id="copyBtn" style="flex:1">📋 نسخ النتيجة</button>
+      <a class="btn btn-outline" href="/dashboard" style="flex:1;text-align:center">📊 لوحة التحكم</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/analyze.js"></script>
+{% endblock %}
